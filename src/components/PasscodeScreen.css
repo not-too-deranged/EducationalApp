@@ -1,0 +1,178 @@
+.passcode-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 24px;
+}
+
+.passcode-inner {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.passcode-logo {
+  margin-bottom: 24px;
+  animation: fadeDown 0.5s ease both;
+}
+
+.passcode-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+  animation: fadeDown 0.5s ease 0.05s both;
+}
+
+.passcode-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+  animation: fadeDown 0.5s ease 0.1s both;
+}
+
+.passcode-dots {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  animation: fadeDown 0.5s ease 0.15s both;
+  transition: transform 0.1s ease;
+}
+
+.passcode-dots.shake {
+  animation: shake 0.5s ease both;
+}
+
+.passcode-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  transition: all 0.15s ease;
+}
+
+.passcode-dot.filled {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+.passcode-dot.error-dot {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.passcode-error {
+  font-size: 13px;
+  color: var(--danger);
+  margin-bottom: 20px;
+  min-height: 20px;
+  animation: fadeDown 0.2s ease both;
+}
+
+.keyboard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+  animation: fadeUp 0.5s ease 0.2s both;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.keyboard-row-bottom {
+  justify-content: center;
+}
+
+.key-btn {
+  width: 42px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0;
+}
+
+.key-btn:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.key-btn:active {
+  transform: translateY(0) scale(0.95);
+  background: var(--accent);
+  color: #0d0d0d;
+}
+
+.key-num {
+  width: 36px;
+  height: 40px;
+  font-size: 13px;
+}
+
+.key-delete {
+  width: 52px;
+  height: 40px;
+  color: var(--text-muted);
+}
+
+.key-spacer {
+  flex: 1;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-8px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+  90% { transform: translateX(3px); }
+}
+
+@media (max-width: 400px) {
+  .key-btn {
+    width: 34px;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .key-num {
+    width: 28px;
+    height: 36px;
+    font-size: 12px;
+  }
+}
